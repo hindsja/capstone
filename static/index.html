@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA downside and the ETF pilot</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #172e35;
+  --muted: #4d6267;
+  --paper: #eef3f0;
+  --line: #cbd8d3;
+  --white: #fff;
+  --navy: #163642;
+  --teal: #08665c;
+  --light-teal: #e7f3ee;
+  --amber: #775414;
+  --light-amber: #fbf1dc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 15px/1.55 system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--teal); }
+header { color: var(--white); background: var(--navy); padding: 34px max(24px, calc((100vw - 1220px)/2)); }
+header h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -.035em; }
+header p { margin-top: 10px; color: #c8dfdf; }
+.layout { max-width: 1270px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 265px minmax(0, 1fr); gap: 22px; align-items: start; }
+.card, .panel { border: 1px solid var(--line); background: var(--white); border-radius: 10px; padding: 18px; }
+.panel + .panel { margin-top: 14px; }
+main { min-width: 0; }
+.sidebar { position: sticky; top: 16px; }
+h2 { font-size: 19px; line-height: 1.25; }
+h3 { font-size: 15px; }
+.muted, small { color: var(--muted); }
+.muted { font-size: 13px; margin-top: 7px; }
+label { display: block; margin: 13px 0 4px; font-size: 13px; font-weight: 650; }
+input, textarea, button { font: inherit; }
+input, textarea { width: 100%; color: var(--ink); border: 1px solid #9eafaa; border-radius: 5px; padding: 7px 9px; background: var(--white); }
+textarea { resize: vertical; min-height: 88px; }
+summary { cursor: pointer; margin: 12px 0 5px; color: var(--teal); font-size: 13px; font-weight: 700; }
+button { cursor: pointer; color: var(--white); background: var(--teal); border: 1px solid var(--teal); border-radius: 6px; padding: 8px 12px; font-weight: 700; font-size: 13px; }
+button.secondary { color: var(--teal); background: var(--white); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #c48a25; outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.verdicts, .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.verdict { border-top: 4px solid var(--teal); }
+.verdict.attention { border-top-color: #9c6e23; }
+.verdict strong { display: block; font-size: 27px; line-height: 1.15; margin: 6px 0; }
+.verdict p { font-size: 14px; }
+.metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 13px 0; }
+.metric { border-radius: 6px; background: var(--light-teal); padding: 9px 10px; }
+.metric span { display: block; color: var(--muted); font-size: 11px; line-height: 1.2; }
+.metric strong { display: block; margin-top: 4px; font-size: clamp(16px, 2vw, 23px); font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; margin-top: 9px; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+th, td { padding: 8px 7px; border-bottom: 1px solid #e0e8e4; }
+th { background: #f3f7f5; }
+.allocation { display: flex; height: 9px; margin-top: 12px; border-radius: 6px; overflow: hidden; }
+.allocation span { height: 100%; }
+.callout { margin-top: 11px; padding: 9px 11px; background: var(--light-amber); color: #634711; border-left: 3px solid #ab7724; font-size: 13px; }
+.source { padding-block: 6px; }
+.ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+blockquote { margin: 8px 0; padding-left: 10px; border-left: 3px solid var(--line); }
+[hidden] { display: none !important; }
+@media(max-width: 850px) {
+  .layout { grid-template-columns: 205px minmax(0, 1fr); padding: 16px; gap: 12px; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width: 620px) {
+  .layout { display: block; }
+  .sidebar { position: static; margin-bottom: 14px; }
+  .verdicts, .ai-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>NVIDIA downside and the ETF pilot</h1>
+  <p>Investment committee review · Historical simulation · <span id="dates">Loading inputs</span></p>
+</header>
+<div class="layout">
+  <aside class="card sidebar">
+    <form id="settings">
+      <h2>Scenario inputs</h2>
+      <label for="growth">Data Center growth cut (pp)</label>
+      <input id="growth" type="number" min="0" max="20" step="any" required>
+      <label for="margin">Gross margin cut (pp)</label>
+      <input id="margin" type="number" min="0" max="20" step="any" required>
+      <label for="budget">Sleeve loss limit (%)</label>
+      <input id="budget" type="number" min="0" max="100" step="any" required>
+      <details>
+        <summary>Portfolio and exposure inputs</summary>
+        <label for="target">Portfolio return target (%)</label>
+        <input id="target" type="number" min="-10" max="30" step="any" required>
+        <p class="muted">Optional direct NVDA weight in each fund. Blank uses frozen evidence when available.</p>
+        <div id="override-fields"></div>
+      </details>
+      <div class="actions">
+        <button id="recalculate" type="submit">Recalculate</button>
+        <button id="reset" class="secondary" type="button">Reset</button>
+      </div>
+    </form>
+    <p class="muted">pp = percentage points. The accepted evidence determines which driver is stressed.</p>
+  </aside>
+  <main>
+    <p id="notice" role="status">Running the frozen case…</p>
+    <p id="error" class="callout" role="alert" hidden></p>
+    <div id="results" hidden>
+      <div class="verdicts">
+        <section id="action-card" class="card verdict">
+          <h2>Financial action</h2><strong id="action"></strong><p id="action-reason"></p>
+          <p class="muted">Live capital 0%</p>
+        </section>
+        <section class="card verdict attention">
+          <h2>System decision</h2><strong id="system"></strong><p id="system-reason"></p>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>NVIDIA downside through the sleeve</h2>
+        <p id="driver" class="muted"></p>
+        <div class="metrics">
+          <div class="metric"><span>Base value / share</span><strong id="base-price"></strong></div>
+          <div class="metric"><span>Stress value / share</span><strong id="stress-price"></strong></div>
+          <div class="metric"><span>Direct NVDA exposure</span><strong id="exposure"></strong></div>
+          <div class="metric"><span>Estimated sleeve impact</span><strong id="impact"></strong></div>
+        </div>
+        <p id="stress-line"></p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Fund</th><th>Sleeve weight</th><th>In-fund NVDA</th><th>Sleeve NVDA</th><th>Holdings evidence</th></tr></thead>
+            <tbody id="exposure-rows"></tbody>
+          </table>
+        </div>
+        <p id="reversal" class="muted"></p>
+      </section>
+      <section class="panel">
+        <h2>Original ETF mandate</h2>
+        <p class="muted" id="mandate"></p>
+        <div class="allocation" id="allocation" aria-hidden="true"></div>
+        <p class="muted" id="allocation-label"></p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Portfolio</th><th>Net annual return</th><th>Annualized risk</th><th>Turnover</th><th>Mandate</th></tr></thead>
+            <tbody id="portfolio-rows"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="signal"></p>
+      </section>
+      <section class="panel">
+        <h2>AI evidence review</h2>
+        <p class="muted" id="review-status"></p>
+        <blockquote id="review-quote" hidden></blockquote>
+        <p class="muted" id="review-note"></p>
+        <details>
+          <summary>Run or replace the evidence review</summary>
+          <p class="muted">Read the evidence and review the model’s reasoning before applying a scenario driver.</p>
+          <div class="actions">
+            <button id="purdue" type="button" class="secondary">Ask Purdue GenAI Studio</button>
+            <button id="clear-review" type="button" class="secondary">Clear reviewed evidence</button>
+          </div>
+          <p class="muted" id="api-status"></p>
+          <details>
+            <summary>Exact prompt and public filing sources</summary>
+            <label for="prompt">Manual prompt</label><textarea id="prompt" rows="5" readonly></textarea>
+            <div id="source-list"></div>
+          </details>
+          <div class="ai-grid">
+            <div>
+              <label for="raw">AI output JSON</label><textarea id="raw" rows="5" maxlength="6000"></textarea>
+              <label for="model">AI model name</label><input id="model" maxlength="120">
+              <button type="button" id="check" class="secondary" style="margin-top:10px">Check source and driver</button>
+            </div>
+            <div>
+              <p id="proposal" class="muted"></p>
+              <label for="reviewer-note">What did you check or qualify?</label>
+              <textarea id="reviewer-note" rows="3" maxlength="1000"></textarea>
+              <button type="button" id="apply-review" disabled>Apply reviewed finding</button>
+            </div>
+          </div>
+          <p id="ai-feedback" class="muted" role="status"></p>
+        </details>
+      </section>
+      <div class="actions">
+        <button id="download" class="secondary" type="button">Download scenario JSON</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const tickers = ['EWY', 'QQQM', 'VOO', 'FNDX', 'BIL'];
+const colors = ['#706b99', '#5c6b80', '#126d64', '#455b8b', '#9bb6a5'];
+const drivers = {gross_margin: 'Gross margin', data_center_growth: 'Data Center revenue growth'};
+const pct = value => Number.isFinite(value) ? (value * 100).toFixed(2) + '%' : '—';
+const price = value => Number.isFinite(value) ? '$' + value.toFixed(2) : '—';
+let base, last, approvedReview, pendingReview, apiDraft;
+
+for (const ticker of tickers) {
+  const label = document.createElement('label');
+  label.htmlFor = 'override-' + ticker;
+  label.textContent = ticker + ' in-fund NVIDIA (%)';
+  const input = document.createElement('input');
+  input.id = label.htmlFor;
+  input.type = 'number';
+  input.min = '0';
+  input.max = '100';
+  input.step = 'any';
+  $('override-fields').append(label, input);
+}
+
+function link(url, label) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.textContent = label;
+  return a;
+}
+
+function tableRow(values) {
+  const row = document.createElement('tr');
+  for (const value of values) {
+    const cell = document.createElement('td');
+    if (value instanceof Node) cell.append(value);
+    else cell.textContent = value;
+    row.append(cell);
+  }
+  return row;
+}
+
+async function api(path, body) {
+  const options = body === undefined ? {} : {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+  };
+  const response = await fetch(path, options);
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
+}
+
+function render(result) {
+  last = result;
+  const {portfolio, case: scenario, stress, benchmark_stress: benchmark, review} = result;
+  $('dates').textContent = 'Portfolio cutoff ' + portfolio.config.decision_date + ' · Review ' + result.evaluation_date;
+  $('action').textContent = result.action;
+  $('action-card').classList.toggle('attention', result.action !== 'PILOT');
+  $('action-reason').textContent = result.action_reason;
+  $('system').textContent = result.system_decision;
+  $('system-reason').textContent = result.system_reason;
+  $('reversal').textContent = result.reversal;
+  $('driver').textContent = scenario
+    ? drivers[scenario.driver] + ' reduced by ' + scenario.cut_pp + ' pp · ' + scenario.financial_base + ' · USD per diluted share'
+    : 'Apply a reviewed AI finding to run the stress.';
+  $('base-price').textContent = price(scenario?.base_usd_per_share);
+  $('stress-price').textContent = price(scenario?.stress_usd_per_share);
+  $('exposure').textContent = pct(stress?.exposure);
+  $('impact').textContent = pct(stress?.effect);
+  $('stress-line').textContent = 'NVIDIA shock ' + pct(scenario?.issuer_return) +
+    ' · Sleeve loss limit ' + pct(result.loss_limit) + ' · 60/40 reference impact ' + pct(benchmark?.effect);
+  $('exposure-rows').replaceChildren(...(stress?.rows || []).map(row => tableRow([
+    row.ticker, pct(row.sleeve_weight), pct(row.fund_nvda_fraction), pct(row.sleeve_nvda_fraction),
+    row.source ? link(row.source, (row.holdings_date || 'Mandate') + ' · ' + row.basis) : row.basis,
+  ])));
+  const selected = portfolio.portfolios[2];
+  $('mandate').textContent = portfolio.decision + ' · ' + portfolio.feasible_count + ' feasible allocations on a 5-point grid';
+  $('allocation').replaceChildren();
+  const mix = [];
+  tickers.forEach((ticker, index) => {
+    const weight = selected?.weights[ticker];
+    if (!weight) return;
+    mix.push(ticker + ' ' + pct(weight));
+    const span = document.createElement('span');
+    span.style.width = (weight * 100) + '%';
+    span.style.background = colors[index];
+    $('allocation').append(span);
+  });
+  $('allocation-label').textContent = mix.join(' / ') || 'No candidate allocation.';
+  $('portfolio-rows').replaceChildren(...portfolio.portfolios.map(row => tableRow(row ? [
+    row.name, pct(row.net_return), pct(row.volatility), pct(row.turnover),
+    row.passed ? 'Pass' : row.failed_rules.join(' · '),
+  ] : ['Constrained portfolio', '—', '—', '—', 'No feasible mix'])));
+  $('signal').textContent = portfolio.signal.available
+    ? 'Unemployment change ' + portfolio.signal.rise_pp.toFixed(2) + ' pp · Defensive rule ' + (portfolio.signal.defensive ? 'active' : 'inactive')
+    : portfolio.signal.reason;
+  $('review-status').textContent = review
+    ? review.model + ' · ' + (review.route === 'manual' ? 'Manual review' : 'Purdue API') + ' · ' + review.proposal.source_id
+    : 'No reviewed AI finding applied.';
+  $('review-quote').hidden = !review;
+  if (review) $('review-quote').replaceChildren(link(review.proposal.source, review.proposal.quote));
+  $('review-note').textContent = review?.review_note || '';
+  $('results').hidden = false;
+}
+
+function fill(result) {
+  $('growth').value = result.config.growth_cut_pp;
+  $('margin').value = result.config.margin_cut_pp;
+  $('budget').value = result.config.loss_limit_pct;
+  $('target').value = Number((result.portfolio.config.target_return * 100).toFixed(6));
+  for (const ticker of tickers) $('override-' + ticker).value = result.config.exposure_overrides_pct[ticker] ?? '';
+}
+
+function payload(useSaved) {
+  const overrides = {};
+  for (const ticker of tickers) {
+    const value = $('override-' + ticker).value;
+    if (value !== '') overrides[ticker] = Number(value);
+  }
+  return {
+    config: {growth_cut_pp: Number($('growth').value), margin_cut_pp: Number($('margin').value),
+      loss_limit_pct: Number($('budget').value), exposure_overrides_pct: overrides, use_saved_review: useSaved},
+    portfolio: {...base.portfolio.config, target_return: Number($('target').value) / 100},
+    review: approvedReview ?? null,
+  };
+}
+
+async function recalculate(useSaved = last?.config.use_saved_review ?? true) {
+  if (!$('settings').reportValidity()) return false;
+  $('recalculate').disabled = $('reset').disabled = $('clear-review').disabled = true;
+  $('error').hidden = true;
+  $('notice').textContent = 'Calculating…';
+  try {
+    render(await api('/api/analyze', payload(useSaved)));
+    return true;
+  } catch (error) {
+    $('error').textContent = error.message;
+    $('error').hidden = false;
+    $('results').hidden = true;
+    return false;
+  } finally {
+    $('notice').textContent = '';
+    $('recalculate').disabled = $('reset').disabled = $('clear-review').disabled = false;
+  }
+}
+
+function invalidateProposal() {
+  pendingReview = null;
+  $('proposal').textContent = '';
+  $('apply-review').disabled = true;
+}
+
+$('settings').addEventListener('submit', event => { event.preventDefault(); if (base) recalculate(); });
+$('reset').addEventListener('click', () => {
+  if (!base) return;
+  approvedReview = null;
+  fill(base);
+  $('error').hidden = true;
+  render(base);
+});
+$('raw').addEventListener('input', invalidateProposal);
+$('model').addEventListener('input', invalidateProposal);
+$('clear-review').addEventListener('click', async () => {
+  const priorReview = approvedReview;
+  approvedReview = null;
+  if (!await recalculate(false)) approvedReview = priorReview;
+});
+$('purdue').addEventListener('click', async () => {
+  invalidateProposal();
+  $('purdue').disabled = true;
+  $('ai-feedback').textContent = 'Waiting for Purdue GenAI Studio…';
+  try {
+    apiDraft = await api('/api/ai/purdue', {});
+    $('raw').value = apiDraft.raw_output;
+    $('model').value = apiDraft.model;
+    $('ai-feedback').textContent = 'Response loaded. Check the source and driver before applying.';
+  } catch (error) {
+    $('ai-feedback').textContent = error.message;
+  } finally {
+    $('purdue').disabled = false;
+  }
+});
+$('check').addEventListener('click', async () => {
+  invalidateProposal();
+  const raw = $('raw').value;
+  const model = $('model').value.trim();
+  $('ai-feedback').textContent = 'Checking evidence…';
+  try {
+    const proposal = await api('/api/ai/validate', {raw_output: raw});
+    if (raw !== $('raw').value || model !== $('model').value.trim()) return;
+    const route = apiDraft?.raw_output === raw && apiDraft?.model === model ? 'purdue_api' : 'manual';
+    pendingReview = {raw_output: raw, model, route};
+    $('proposal').replaceChildren(document.createTextNode(proposal.rationale + ' '),
+      link(proposal.source, proposal.locator), document.createTextNode(' · ' + proposal.context));
+    $('ai-feedback').textContent = 'Source and driver check passed. Record your review.';
+    $('apply-review').disabled = false;
+  } catch (error) {
+    $('ai-feedback').textContent = error.message;
+  }
+});
+$('apply-review').addEventListener('click', async () => {
+  if (!pendingReview) return;
+  const note = $('reviewer-note').value.trim();
+  if (!pendingReview.model || note.length < 12) {
+    $('ai-feedback').textContent = 'Enter the model name and a review note of at least 12 characters.';
+    return;
+  }
+  const priorReview = approvedReview;
+  approvedReview = {...pendingReview, review_note: note};
+  $('apply-review').disabled = true;
+  if (await recalculate(false)) $('ai-feedback').textContent = 'Reviewed finding applied.';
+  else approvedReview = priorReview;
+  $('apply-review').disabled = !pendingReview;
+});
+$('download').addEventListener('click', () => {
+  const report = {...last, downloaded_at_utc: new Date().toISOString()};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], {type: 'application/json'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'capstone-scenario.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+api('/api/results').then(result => { base = result; fill(base); render(base); }).catch(error => {
+  $('error').textContent = error.message;
+  $('error').hidden = false;
+}).finally(() => { $('notice').textContent = ''; });
+api('/api/prompt').then(data => {
+  $('prompt').value = data.prompt;
+  $('purdue').disabled = !data.api_configured;
+  $('api-status').textContent = data.api_configured ? 'Purdue access configured.' : 'Purdue access requires a server-side key and model. The manual review route is available.';
+  for (const item of data.sources) {
+    const line = document.createElement('div');
+    line.className = 'source';
+    line.append(link(item.source, item.locator));
+    $('source-list').append(line);
+  }
+}).catch(error => { $('api-status').textContent = error.message; $('purdue').disabled = true; });
+</script>
+</body>
+</html>

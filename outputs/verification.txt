@@ -1,0 +1,22 @@
+Capstone build verification, December 7, 2026
+Python 3.12.13
+Clean-folder CLI launch, HTML, JSON and visible export: PASS
+Snapshot creation and same-label refusal: PASS
+Chrome review: base PILOT / REVISE; severe stress DEFER; reload restored base.
+
+test_cross_component_contradiction_blocks_original_pass (test_capstone.IntegratedDecisionTests.test_cross_component_contradiction_blocks_original_pass) ... ok
+test_future_observation_is_unavailable_and_override_is_labeled (test_capstone.IntegratedDecisionTests.test_future_observation_is_unavailable_and_override_is_labeled) ... ok
+test_infeasible_portfolio_takes_precedence (test_capstone.IntegratedDecisionTests.test_infeasible_portfolio_takes_precedence) ... ok
+test_inherited_financial_base_and_independent_overlay (test_capstone.IntegratedDecisionTests.test_inherited_financial_base_and_independent_overlay) ... ok
+test_missing_held_fund_exposure_is_unavailable_not_zero (test_capstone.IntegratedDecisionTests.test_missing_held_fund_exposure_is_unavailable_not_zero) ... ok
+test_no_key_returns_setup_message (test_capstone.IntegratedDecisionTests.test_no_key_returns_setup_message) ... ok
+test_proposal_guard_rejects_wrong_quote_driver_and_future_source (test_capstone.IntegratedDecisionTests.test_proposal_guard_rejects_wrong_quote_driver_and_future_source) ... ok
+test_review_is_required_before_risk_can_pass_through (test_capstone.IntegratedDecisionTests.test_review_is_required_before_risk_can_pass_through) ... ok
+test_valid_review_selects_a_different_financial_driver (test_capstone.IntegratedDecisionTests.test_valid_review_selects_a_different_financial_driver) ... ok
+test_invalid_response_produces_client_error (test_capstone.LocalAppTests.test_invalid_response_produces_client_error) ... ok
+test_readme_entrypoints_and_recalculation (test_capstone.LocalAppTests.test_readme_entrypoints_and_recalculation) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.735s
+
+OK

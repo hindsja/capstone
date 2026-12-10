@@ -1,0 +1,7 @@
+{
+  "growth_cut_pp": 5.0,
+  "margin_cut_pp": 2.5,
+  "loss_limit_pct": 0.25,
+  "exposure_overrides_pct": {},
+  "use_saved_review": true
+}

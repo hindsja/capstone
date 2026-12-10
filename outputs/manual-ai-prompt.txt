@@ -1,0 +1,16 @@
+You are preparing a historical NVIDIA downside review for an educational ETF committee. Compare the supplied filing excerpts. Identify the better-supported downside mechanism to model, and explain how it could affect one tracked DCF driver. Separate observed history from a hypothetical stress. Do not supply or recommend any numeric shock, valuation, probability, allocation or investment action. Use one exact quoted substring from the excerpt, not its context summary. Return one JSON object, no markdown, with exactly these string fields: driver (gross_margin or data_center_growth), source_id, quote, rationale. Keep rationale to two plain sentences.
+
+[
+  {
+    "id": "NVDA-FY26-INVENTORY",
+    "locator": "FY2026 Form 10-K, Item 7, Critical Accounting Policies and Estimates, Inventories",
+    "excerpt": "We charge cost of sales for inventory provisions",
+    "context": "Management describes inventory write-downs and excess purchase commitments. It reports a 2.6 percentage point unfavorable net effect on FY2026 gross margin from provisions and sales of previously written-down items. That is a historical net effect."
+  },
+  {
+    "id": "NVDA-Q2FY27-EXPORTS",
+    "locator": "FY2027 Q2 Form 10-Q, Item 1A, export controls discussion",
+    "excerpt": "we have been unable to sell all the products for which we have licenses",
+    "context": "The statement concerns licensed H200 products in China. The company describes restrictions and effects on market access and demand. The statement supplies no estimate of the effect on the global Data Center growth path."
+  }
+]

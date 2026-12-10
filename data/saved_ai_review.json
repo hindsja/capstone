@@ -1,0 +1,6 @@
+{
+  "route": "manual",
+  "model": "Codex (GPT-6)",
+  "raw_output": "{\"driver\":\"gross_margin\",\"source_id\":\"NVDA-FY26-INVENTORY\",\"quote\":\"We charge cost of sales for inventory provisions\",\"rationale\":\"Inventory write-downs go through cost of sales, which makes gross margin the more direct modeling channel, while the export disclosure describes a specific product and geography. Treat a lower margin as a hypothetical stress because the reported provisions relate to historical results.\"}",
+  "review_note": "Codex development review. Accept the cost-of-sales mechanism after checking the 10-K. The filing reports a historical net impact that includes recoveries on previously written-down inventory. Use a separately chosen margin sensitivity and avoid applying the historical amount as a new recurring charge."
+}

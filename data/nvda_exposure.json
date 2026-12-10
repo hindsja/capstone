@@ -1,0 +1,30 @@
+{
+  "evaluation_date": "2026-12-07",
+  "funds": {
+    "VOO": {
+      "fraction": 0.084,
+      "holdings_date": "2026-09-30",
+      "basis": "Vanguard fact sheet, direct position as a share of fund net assets",
+      "source": "https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0968.pdf"
+    },
+    "FNDX": {
+      "position_usd": 173057741,
+      "fund_net_assets_usd": 27593595957,
+      "holdings_date": "2026-08-31",
+      "basis": "Schwab semiannual report, direct market value divided by fund net assets",
+      "source": "https://www.sec.gov/Archives/edgar/data/1454889/000119312526443514/d190276dncsrs.htm"
+    },
+    "BIL": {
+      "fraction": 0,
+      "holdings_date": null,
+      "basis": "Direct equity exposure assumed zero from Treasury-bill mandate",
+      "source": "https://www.ssga.com/library-content/products/factsheets/etfs/us/factsheet-us-en-bil.pdf"
+    },
+    "EWY": {
+      "fraction": 0,
+      "holdings_date": null,
+      "basis": "Direct NVDA common-stock exposure assumed zero from South Korea equity mandate",
+      "source": "https://www.ishares.com/us/literature/sai/sai-ishares-inc-eo-8-31.pdf"
+    }
+  }
+}

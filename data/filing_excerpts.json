@@ -1,0 +1,20 @@
+[
+  {
+    "id": "NVDA-FY26-INVENTORY",
+    "available_on": "2026-02-25",
+    "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "locator": "FY2026 Form 10-K, Item 7, Critical Accounting Policies and Estimates, Inventories",
+    "excerpt": "We charge cost of sales for inventory provisions",
+    "context": "Management describes inventory write-downs and excess purchase commitments. It reports a 2.6 percentage point unfavorable net effect on FY2026 gross margin from provisions and sales of previously written-down items. That is a historical net effect.",
+    "supported_driver": "gross_margin"
+  },
+  {
+    "id": "NVDA-Q2FY27-EXPORTS",
+    "available_on": "2026-08-26",
+    "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+    "locator": "FY2027 Q2 Form 10-Q, Item 1A, export controls discussion",
+    "excerpt": "we have been unable to sell all the products for which we have licenses",
+    "context": "The statement concerns licensed H200 products in China. The company describes restrictions and effects on market access and demand. The statement supplies no estimate of the effect on the global Data Center growth path.",
+    "supported_driver": "data_center_growth"
+  }
+]

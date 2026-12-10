@@ -1,0 +1,445 @@
+{
+  "config": {
+    "growth_cut_pp": 5.0,
+    "margin_cut_pp": 2.5,
+    "loss_limit_pct": 0.25,
+    "exposure_overrides_pct": {},
+    "use_saved_review": true
+  },
+  "evaluation_date": "2026-12-07",
+  "portfolio": {
+    "config": {
+      "decision_date": "2026-09-30",
+      "window_months": 36,
+      "target_return": 0.065,
+      "max_volatility": 0.15,
+      "max_weight": 0.6,
+      "min_bil": 0.1,
+      "max_turnover": 0.25,
+      "cost_bps": 10.0,
+      "equity_return_cap": 0.1,
+      "equity_shift_pp": 0.0,
+      "extra_lag_days": 0,
+      "use_signal": true,
+      "signal_rise_pp": 0.1,
+      "defensive_min_bil": 0.4,
+      "max_signal_age_days": 100,
+      "current_weights": {
+        "EWY": 0.0,
+        "QQQM": 0.0,
+        "VOO": 0.6,
+        "FNDX": 0.0,
+        "BIL": 0.4
+      }
+    },
+    "estimates": {
+      "raw_returns": [
+        0.49183067719052115,
+        0.26454907290684493,
+        0.21492328744874095,
+        0.19988901704752365,
+        0.043659731156158996
+      ],
+      "returns": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.043659731156158996
+      ],
+      "covariance": [
+        [
+          0.1812473704578679,
+          0.047307262137628696,
+          0.02986208165975542,
+          0.024982364365710382,
+          -0.0002538957027263137
+        ],
+        [
+          0.047307262137628696,
+          0.02974677076604984,
+          0.019559887727552093,
+          0.012923903188141348,
+          3.567491937808811e-05
+        ],
+        [
+          0.02986208165975542,
+          0.019559887727552093,
+          0.015492487035622884,
+          0.012636459794104252,
+          5.484560331614612e-05
+        ],
+        [
+          0.024982364365710382,
+          0.012923903188141348,
+          0.012636459794104252,
+          0.013650702767315342,
+          2.6254913392764838e-05
+        ],
+        [
+          -0.0002538957027263137,
+          3.567491937808811e-05,
+          5.484560331614612e-05,
+          2.6254913392764838e-05,
+          4.557463257324748e-06
+        ]
+      ],
+      "start": "2023-09-30",
+      "end": "2026-09-30",
+      "months": 36
+    },
+    "signal": {
+      "available": true,
+      "reason": "Use latest published vintages; change measured in percentage points, not percent.",
+      "rise_pp": 0.0,
+      "defensive": false,
+      "selected_rows": [
+        {
+          "row": "29",
+          "series name": "UNRATE",
+          "month measured": "2026-07",
+          "published on": "2026-08-07",
+          "value": "4.1"
+        },
+        {
+          "row": "30",
+          "series name": "UNRATE",
+          "month measured": "2026-08",
+          "published on": "2026-09-04",
+          "value": "4.1"
+        }
+      ],
+      "excluded_future_rows": [
+        31
+      ]
+    },
+    "portfolios": [
+      {
+        "weights": {
+          "EWY": 0.2,
+          "QQQM": 0.2,
+          "VOO": 0.2,
+          "FNDX": 0.2,
+          "BIL": 0.2
+        },
+        "gross_return": 0.08873194623123182,
+        "net_return": 0.08753194623123181,
+        "volatility": 0.14620691716914344,
+        "turnover": 0.6,
+        "cost": 0.0012,
+        "name": "Equal weight",
+        "checks": [
+          {
+            "rule": "Fully invested",
+            "passed": true,
+            "value": 1.0,
+            "limit": 1
+          },
+          {
+            "rule": "Long-only; no leverage",
+            "passed": true,
+            "value": 0.2,
+            "limit": 0
+          },
+          {
+            "rule": "Estimated net return target",
+            "passed": true,
+            "value": 0.08753194623123181,
+            "limit": 0.065
+          },
+          {
+            "rule": "Estimated volatility limit",
+            "passed": true,
+            "value": 0.14620691716914344,
+            "limit": 0.15
+          },
+          {
+            "rule": "Single-fund limit",
+            "passed": true,
+            "value": 0.2,
+            "limit": 0.6
+          },
+          {
+            "rule": "Treasury-bill minimum",
+            "passed": true,
+            "value": 0.2,
+            "limit": 0.1
+          },
+          {
+            "rule": "Annual one-way turnover limit",
+            "passed": false,
+            "value": 0.6,
+            "limit": 0.25
+          },
+          {
+            "rule": "Point-in-time signal available",
+            "passed": true,
+            "value": null,
+            "limit": null
+          }
+        ],
+        "passed": false,
+        "failed_rules": [
+          "Annual one-way turnover limit"
+        ]
+      },
+      {
+        "weights": {
+          "EWY": 0,
+          "QQQM": 0,
+          "VOO": 0.6,
+          "FNDX": 0,
+          "BIL": 0.4
+        },
+        "gross_return": 0.0774638924624636,
+        "net_return": 0.0774638924624636,
+        "volatility": 0.07486220953550035,
+        "turnover": 0.0,
+        "cost": 0.0,
+        "name": "60/40 benchmark",
+        "checks": [
+          {
+            "rule": "Fully invested",
+            "passed": true,
+            "value": 1.0,
+            "limit": 1
+          },
+          {
+            "rule": "Long-only; no leverage",
+            "passed": true,
+            "value": 0,
+            "limit": 0
+          },
+          {
+            "rule": "Estimated net return target",
+            "passed": true,
+            "value": 0.0774638924624636,
+            "limit": 0.065
+          },
+          {
+            "rule": "Estimated volatility limit",
+            "passed": true,
+            "value": 0.07486220953550035,
+            "limit": 0.15
+          },
+          {
+            "rule": "Single-fund limit",
+            "passed": true,
+            "value": 0.6,
+            "limit": 0.6
+          },
+          {
+            "rule": "Treasury-bill minimum",
+            "passed": true,
+            "value": 0.4,
+            "limit": 0.1
+          },
+          {
+            "rule": "Annual one-way turnover limit",
+            "passed": true,
+            "value": 0.0,
+            "limit": 0.25
+          },
+          {
+            "rule": "Point-in-time signal available",
+            "passed": true,
+            "value": null,
+            "limit": null
+          }
+        ],
+        "passed": true,
+        "failed_rules": []
+      },
+      {
+        "weights": {
+          "EWY": 0.0,
+          "QQQM": 0.0,
+          "VOO": 0.35,
+          "FNDX": 0.05,
+          "BIL": 0.6
+        },
+        "gross_return": 0.06619583869369539,
+        "net_return": 0.06569583869369539,
+        "volatility": 0.04899473080388058,
+        "turnover": 0.24999999999999997,
+        "cost": 0.0004999999999999999,
+        "name": "Constrained portfolio",
+        "checks": [
+          {
+            "rule": "Fully invested",
+            "passed": true,
+            "value": 1.0,
+            "limit": 1
+          },
+          {
+            "rule": "Long-only; no leverage",
+            "passed": true,
+            "value": 0.0,
+            "limit": 0
+          },
+          {
+            "rule": "Estimated net return target",
+            "passed": true,
+            "value": 0.06569583869369539,
+            "limit": 0.065
+          },
+          {
+            "rule": "Estimated volatility limit",
+            "passed": true,
+            "value": 0.04899473080388058,
+            "limit": 0.15
+          },
+          {
+            "rule": "Single-fund limit",
+            "passed": true,
+            "value": 0.6,
+            "limit": 0.6
+          },
+          {
+            "rule": "Treasury-bill minimum",
+            "passed": true,
+            "value": 0.6,
+            "limit": 0.1
+          },
+          {
+            "rule": "Annual one-way turnover limit",
+            "passed": true,
+            "value": 0.24999999999999997,
+            "limit": 0.25
+          },
+          {
+            "rule": "Point-in-time signal available",
+            "passed": true,
+            "value": null,
+            "limit": null
+          }
+        ],
+        "passed": true,
+        "failed_rules": []
+      }
+    ],
+    "feasible_count": 332,
+    "decision": "PILOT",
+    "decision_line": "Pilot only in a 5-10% shadow sleeve, with 0% live allocation; reverse to reject if the signal is unavailable or no allocation meets the mandate. Consider live adoption only after 12 prospective monthly observations, net return at least the benchmark, realized annualized volatility at most 15%, and no mandate breach at an annual rebalance.",
+    "live_allocation_range": [
+      0,
+      0
+    ],
+    "shadow_allocation_range": [
+      0.05,
+      0.1
+    ]
+  },
+  "case": {
+    "issuer": "NVDA",
+    "currency": "USD",
+    "unit": "per diluted share",
+    "financial_base": "FY2026, ended 2026-01-25",
+    "driver": "gross_margin",
+    "cut_pp": 2.5,
+    "base_driver": 0.725,
+    "stressed_driver": 0.7,
+    "base_usd_per_share": 66.22074986547075,
+    "stress_usd_per_share": 63.391523627897,
+    "issuer_return": -0.04272416490784836
+  },
+  "stress": {
+    "exposure": 0.029713583161233646,
+    "effect": -0.0012694880269836124,
+    "rows": [
+      {
+        "ticker": "VOO",
+        "sleeve_weight": 0.35,
+        "fund_nvda_fraction": 0.084,
+        "sleeve_nvda_fraction": 0.0294,
+        "holdings_date": "2026-09-30",
+        "basis": "Vanguard fact sheet, direct position as a share of fund net assets",
+        "source": "https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0968.pdf"
+      },
+      {
+        "ticker": "FNDX",
+        "sleeve_weight": 0.05,
+        "fund_nvda_fraction": 0.006271663224672911,
+        "sleeve_nvda_fraction": 0.00031358316123364556,
+        "holdings_date": "2026-08-31",
+        "basis": "Schwab semiannual report, direct market value divided by fund net assets",
+        "source": "https://www.sec.gov/Archives/edgar/data/1454889/000119312526443514/d190276dncsrs.htm"
+      },
+      {
+        "ticker": "BIL",
+        "sleeve_weight": 0.6,
+        "fund_nvda_fraction": 0,
+        "sleeve_nvda_fraction": 0.0,
+        "holdings_date": null,
+        "basis": "Direct equity exposure assumed zero from Treasury-bill mandate",
+        "source": "https://www.ssga.com/library-content/products/factsheets/etfs/us/factsheet-us-en-bil.pdf"
+      }
+    ],
+    "missing": []
+  },
+  "benchmark_stress": {
+    "exposure": 0.0504,
+    "effect": -0.0021532979113555576,
+    "rows": [
+      {
+        "ticker": "VOO",
+        "sleeve_weight": 0.6,
+        "fund_nvda_fraction": 0.084,
+        "sleeve_nvda_fraction": 0.0504,
+        "holdings_date": "2026-09-30",
+        "basis": "Vanguard fact sheet, direct position as a share of fund net assets",
+        "source": "https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F0968.pdf"
+      },
+      {
+        "ticker": "BIL",
+        "sleeve_weight": 0.4,
+        "fund_nvda_fraction": 0,
+        "sleeve_nvda_fraction": 0.0,
+        "holdings_date": null,
+        "basis": "Direct equity exposure assumed zero from Treasury-bill mandate",
+        "source": "https://www.ssga.com/library-content/products/factsheets/etfs/us/factsheet-us-en-bil.pdf"
+      }
+    ],
+    "missing": []
+  },
+  "loss_limit": 0.0025,
+  "review": {
+    "route": "manual",
+    "model": "Codex (GPT-6)",
+    "raw_output": "{\"driver\":\"gross_margin\",\"source_id\":\"NVDA-FY26-INVENTORY\",\"quote\":\"We charge cost of sales for inventory provisions\",\"rationale\":\"Inventory write-downs go through cost of sales, which makes gross margin the more direct modeling channel, while the export disclosure describes a specific product and geography. Treat a lower margin as a hypothetical stress because the reported provisions relate to historical results.\"}",
+    "review_note": "Codex development review. Accept the cost-of-sales mechanism after checking the 10-K. The filing reports a historical net impact that includes recoveries on previously written-down inventory. Use a separately chosen margin sensitivity and avoid applying the historical amount as a new recurring charge.",
+    "proposal": {
+      "driver": "gross_margin",
+      "source_id": "NVDA-FY26-INVENTORY",
+      "quote": "We charge cost of sales for inventory provisions",
+      "rationale": "Inventory write-downs go through cost of sales, which makes gross margin the more direct modeling channel, while the export disclosure describes a specific product and geography. Treat a lower margin as a hypothetical stress because the reported provisions relate to historical results.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "locator": "FY2026 Form 10-K, Item 7, Critical Accounting Policies and Estimates, Inventories",
+      "context": "Management describes inventory write-downs and excess purchase commitments. It reports a 2.6 percentage point unfavorable net effect on FY2026 gross margin from provisions and sales of previously written-down items. That is a historical net effect.",
+      "available_on": "2026-02-25"
+    }
+  },
+  "action": "PILOT",
+  "action_reason": "The allocation passes both screens. Proceed only in a 5\u201310% simulated sleeve.",
+  "system_decision": "REVISE",
+  "system_reason": "Restrict to educational shadow use. Before relying on the system, align holdings disclosure dates, refresh valuation evidence, test joint market shocks, and audit prospective results.",
+  "reversal": "Pause if a required source is missing, no candidate meets the original mandate, or modeled NVIDIA loss exceeds the limit. Reconsider after correcting the failing input and rerunning both screens.",
+  "live_allocation": 0,
+  "recorded_at_utc": "2026-12-08T01:42:10.573759+00:00",
+  "repository_input_sha256": {
+    "data/prices.csv": "924d384ccf8adfa9e80d5ff15ea6dad5c1c1a7e9260ca5948b0d8af03298ddce",
+    "data/unrate_vintages.csv": "4a0d14eaa414a273a09869877ff6e8aae5d1d4c3024bd26df8bdf9a291191ff1",
+    "data/portfolio-config.json": "568a25ce7ca883b831026033d2609b708177b2e2644754b28a6531c691fee84e",
+    "engine.py": "d98870f9fd207cfb6275658a3dac8abd55544df4a00d48e37217f977089f18de",
+    "config.json": "ba0e2ebb703a0d870730e7cb14570c39fafae0c900c852d5b00f5e2ad243b4be",
+    "data/nvda_exposure.json": "1510f2bcd0a782d241acd8fb4447279e88fd41105ef97152b2bcb222c542f0a9",
+    "data/filing_excerpts.json": "ba1b5f6724751235a91b4d091b3210f9ec60bae76185f6cfe9f016467bc721b4",
+    "integration.py": "d41a214be4c79f7f300b860caeb62cbdb56acee970b8c32b18fd8c4a34692b27",
+    "project1_model.py": "40027686cebc2e6653c391a3d1f70bd514b4fe9309f03f995f5fdb678a8cdde4",
+    "lab11_nvda.py": "c90abcf007c0a0544abcc527d391b16ab7a65aa27b54053741873568811487a1",
+    "ai_review.py": "e08a58ea67595178c9e9a1ab88f5dfeea6cf1b0792f6fe58169a6aa9368d8f6b",
+    "app.py": "a8c6218a432bf645f4646cb78d66ca75a44e9151ec53d318bf51f86491b7d60e",
+    "static/index.html": "c5aaacea727746648385348599a1f7a0d3f655c65d27238af94b74cf9cd91656",
+    "data/saved_ai_review.json": "f40866d4f5976a1bcfcf6afd8fd4036adf43092400cc4fe47529e328b93b9b25"
+  }
+}
