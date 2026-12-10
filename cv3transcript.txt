@@ -1,0 +1,39 @@
+0:044 secondsHello, I'm John. This is uh our video three for the Capstone project. And so really we are going to be um focusing on
+0:1212 secondsour committee. They're going to be asking us really two main questions which is um what should we do with the portfolio and
+0:2020 secondsshould we really rely on this app to make the decisions. So, um, going into
+0:2626 secondsit, we have our app. Um, I recommend just going on ahead with a, um, simulated pilot using no real money.
+0:3737 secondsI also, uh, recommend revisiting the app, uh, before like solely relying on it for investment decisions.
+0:4646 secondsSo, looking at our app, I'm going to go to our um, original ETF mandate here. I want to
+0:5454 secondsreally point out our um our you know like fund mixup. So you
+1:011 minute, 1 secondknow Vanguard um Charles Swab and our Treasury bills. So you know what what the you know and then we also have you
+1:101 minute, 10 secondsknow different weights like equal weight uh 6040 benchmark and our conrain portfolio. Um so the the simulated
+1:161 minute, 16 secondsportfolio holds the 35 um% uh Vanguard, the 5% TR swap, 60% um Treasury and it passed the original uh ETF rules.
+1:301 minute, 30 secondsThen I checked whether a drop in Nvidia's value would cause enough of a
+1:361 minute, 36 secondsloss to stop the pilot. So in uh in this scenario here uh the portfolio loses 13
+1:451 minute, 45 secondscents for every $100 uh the test limit is 25 cents for that loss for every
+1:531 minute, 53 seconds$100. So since the estimated loss is below that limit and go ahead with that simulation.
+1:591 minute, 59 secondsum really for that comparison using uh the um original um
+2:092 minutes, 9 secondsuh reference portfolio. So the 6040 uh it lost about 22 cents per $100 in
+2:162 minutes, 16 secondsthe same test. So our proposed mix um lost about 13 cents. So it held up
+2:242 minutes, 24 secondsbetter under um this specific um shock that Nvidia faced um saving
+2:332 minutes, 33 secondsthem you know that 9 cents in and uh
+2:382 minutes, 38 secondsexpected losses. So um the big thing I would highlight to the
+2:472 minutes, 47 secondscommittee is the sentence here uh pause if required source is missing um this whole thing. So it's I would I would
+2:562 minutes, 56 secondspause the pilot if the um estimated you know the video loss went above our limit. So, currently we have the the
+3:043 minutes, 4 seconds25-cent limit um or I guess uh I should I should phrase it as uh the uh 25 uh or
+3:133 minutes, 13 seconds0.25% sleeve loss limit. There we go. So, if it went above that limit uh or if I just
+3:203 minutes, 20 secondscouldn't verify how much Nvidia stock was concentrated in a certain fund, how much that fund holds of Nvidia, I would
+3:293 minutes, 29 secondsI would pause the pilot. Um I would revise the app too. I would have the committee um
+3:373 minutes, 37 secondsuh understand that um this test looks at just Nvidia's
+3:453 minutes, 45 secondsdownside alone. So realistically Nvidia is not the only thing moving in a market. In a real downturn other stocks
+3:543 minutes, 54 secondscan fall at the same time. Um especially since Nvidia is a um more popular stock.
+4:004 minutesUm uh we I mean we saw this with the the CEO um in the news, the the big tank and
+4:084 minutes, 8 secondsthe huge volatility spikes. Um it affected a lot of other um not only just
+4:154 minutes, 15 secondsyou know funds but other stocks as a whole. So other other shares of um companies may fall at the exact same time as Nvidia.
+4:254 minutes, 25 secondsSo before relying on the app, I would update the fund holdings um you know make sure that you know we
+4:344 minutes, 34 secondshave the um right amount of uh Nvidia shares in a certain you know basket and
+4:414 minutes, 41 secondstest um what happens when Nvidia and the wider market are going to fall together.
+4:494 minutes, 49 secondsUm so my ask is really just um uh
+4:574 minutes, 57 secondsto for the committee to approve the simulated pilot and uh keep um no live capital. So just keep the um the real
+5:065 minutes, 6 secondsmoney out of it. um and just review the system again after
+5:125 minutes, 12 secondsum all of our checks that we um mentioned before where you know Nvidia reacts with the larger market or different factors. Thank you.
