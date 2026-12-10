@@ -1,0 +1,38 @@
+0:022 secondsUm here we go. All right. Hi, I'm John.
+0:088 secondsThis is uh my video one for the capstone project. So um for this project, it's really a combination of two of our
+0:1616 secondsprevious class projects. So project one um I did valuation on um Nvidia shares,
+0:2323 secondsfiguring out what a share was worth. And for project two, I really just did a um
+0:3232 secondsum picking like a mix of um you know ETFs or like investment funds. So some of these funds owned Nvidia stock. So I
+0:4141 secondsreally wanted to test what could happen to the like entire mix if um Nvidia ran
+0:4848 secondsinto trouble. So I mean recently you know um the stock has been very volatile with the with the news about the CEO. So
+0:5757 secondsum this is a good good time to test. But these uh these numbers here run in the dashboard. Um we have our base value and
+1:071 minute, 7 secondsour stress value. These are going to show, you know, the before and after our stress test as well as this this last
+1:131 minute, 13 secondsguy here is just what um would happen to the portfolio like how much would it lose under our stress test or given
+1:221 minute, 22 secondsscenario. Um so jumping on down um
+1:321 minute, 32 secondsto here um for our um AI evidence review. So I really used um um codeex to
+1:411 minute, 41 secondscompare some short passages from the um SEC filing. So Nvidia's like financial
+1:481 minute, 48 secondsreport and uh I wanted uh AI to suggest what the test and it had uh given me the
+1:571 minute, 57 secondsum the gross margin. So that's just going to be our um our uh share of sales revenue left after the cost of um
+2:052 minutes, 5 secondswhatever the products I sold. So um you know our app just checks that you
+2:122 minutes, 12 secondsknow the quote matches uh that were reports you know passage and just asks for a review note before using the
+2:212 minutes, 21 secondssuggestion and then um Python did all the math from there. So um
+2:292 minutes, 29 secondsI can open up that right there that'll bring me to here it'll bring me to this line here really explaining that. So the
+2:372 minutes, 37 secondssentence is just going to explain, you know, what happens when Nvidia has uh inventory that's worth less than it's
+2:452 minutes, 45 secondsexpected. So Nvidia's records a cost which leaves it with less, you know, money and profit that uh from
+2:542 minutes, 54 secondseach dollar of sales. So that gives us a reason to test a lower gross margin. And
+3:023 minutes, 2 secondsso I can go into uh VS Code here. And same thing here. Um that
+3:093 minutes, 9 secondscomes from this. So um yeah. So, going back to
+3:183 minutes, 18 secondsour app, um for our test, we're just going to bring down um
+3:273 minutes, 27 secondsthe um uh the margin uh from 72.5 to
+3:353 minutes, 35 secondsum a 70% just to see what happens. So, we chose 70% as a test assumption. So, this report just describes what happens
+3:443 minutes, 44 secondsin the past. So um I mean obviously if we just change the margin to zero we can
+3:503 minutes, 50 secondssee zeroed out but you know having a 6.5 margin we can see what happens here how
+3:573 minutes, 57 secondsmuch it loses. So um um
+4:054 minutes, 5 secondsI'm just going to point out that under that uh 2.5 drop assumption we are going to lose um 13 cents for every $100
+4:124 minutes, 12 secondsinvested. Um, and that's under the test limit for the 25 cents for every $100.
+4:204 minutes, 20 secondsUm, so it gives us a uh pilot financial decision. Um so it's just a go-ahhead
+4:274 minutes, 27 secondsand you know still using you know simulated money um for a pilot you know not really using any live capital just
+4:354 minutes, 35 secondsyou know still revise and stuff before um using real money but um to entertain
+4:434 minutes, 43 secondsthe drop even more if I bumped it up I don't know I probably don't need that much let's just say 7.5 margin cut then
+4:504 minutes, 50 secondsyeah it'll change right to defer because Um, we're losing 38 cents for every
+4:574 minutes, 57 seconds$100, which is way over our 25 cents threshold. So,

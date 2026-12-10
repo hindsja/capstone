@@ -1,0 +1,41 @@
+0:022 secondsOkay. Uh, I'm John and this is video two of the Capstone project. So, um, this one's more of the the technical side.
+0:1111 secondsSo, we're just going to go right into it with the readme file. So, how to start the app. You launch the the readme file.
+0:2020 secondsit's very clear on, you know, what we're looking at. But, you know, you will go just run this um Python command from the
+0:2828 secondsproject folder and we uh then you can open up your um uh like your local address. Um I'm going
+0:3737 secondsto launch it in Chrome. So, that launches your app here. So going into um
+0:4444 secondsVS code uh one of the lines I want to show um specifically um behind the scenes this is really our integration uh
+0:5252 secondsPython file here. So you have a lot of our different um you know functions in here is you know
+1:011 minute, 1 secondso our validations and you know our portfolio stress and you know stuff but this portfolio stress here is what I
+1:081 minute, 8 secondsreally want to um take a look at. So you know one part of the app is this portfolio stress how much Nvidia could
+1:151 minute, 15 secondslose its value. Um this part of the code really checks how much the like
+1:221 minute, 22 secondsum how much of Nvidia stock is owned in that certain fund or ETF and then it
+1:291 minute, 29 secondsuses that exposure variable to kind of just you know work out what's going to be the overall effect on the portfolio.
+1:401 minute, 40 secondsSo the the more exposure that a uh certain you know fund or basket has to Nvidia, the the more of the impact it's
+1:481 minute, 48 secondsgoing to have. So um we're going to go flip over to um the app real quick and
+1:571 minute, 57 secondswe can see um here is just you know so our Vanguard right here it's contrib.
+2:062 minutes, 6 secondsSo using that um yeah so with these you know about 3% is
+2:142 minutes, 14 secondsconcentrated in Nvidia um and we have a um loss of 13 cents for $100.
+2:242 minutes, 24 secondsUm so um really pointing that out is the um
+2:312 minutes, 31 secondsthe shock uh here. So the YAP uh or I
+2:382 minutes, 38 secondsguess model as you can say um estimated that Nvidia is going to lose this um 4.27% 27%
+2:462 minutes, 46 secondsof its value in in this scenario. And since only about 3% of the funds are
+2:542 minutes, 54 secondsexposed to Nvidia, the entire impact that Nvidia's 4% tank has on the entire portfolio as a whole is a lot smaller.
+3:073 minutes, 7 secondsThat's why it's only goes down 13%.
+3:123 minutes, 12 secondsUm, barely anymore. So now I I want to point out this original ETF mandate. So
+3:203 minutes, 20 secondsthis is what kind of project 2 was looking at oversimplified but you know we can see um our original thing had a
+3:293 minutes, 29 secondspilot with you know um the different benchmarks where you know equal weight 6040 blah blah blah. [snorts] Um so
+3:373 minutes, 37 secondsright now our financial action is a pilot. However, I'm just going to make this something stupid high. I don't know 20. Uh we're going to recalculate the
+3:453 minutes, 45 secondsthis app is going the changes to defer with our original um mandate
+3:543 minutes, 54 secondsit still remains pilot. So after making the Nvidia stretch much much much larger
+4:014 minutes, 1 secondum the like original screening here just it it still says pilot but um when you
+4:094 minutes, 9 secondsknow um the the the the bigger gross margin cut
+4:154 minutes, 15 secondsyou know the the Nvidia loss is going to push above our uh sleeve loss limit here. the overall decision we have is
+4:244 minutes, 24 secondsgoing to change. Um so it changes to you a deferred instead of a pilot. So um
+4:324 minutes, 32 secondsthat can really show that like the Nvidia model can you know change the um portfolio decision um from yeah from the pilot to a defer.
+4:444 minutes, 44 secondsUm yeah, uh last thing I thought was important to show on the um
+4:524 minutes, 52 secondsuh technical video is just this verification here. Um so you can see you
+5:005 minutesknow um just a um report of one of our tests but this is just a um you know automated
+5:105 minutes, 10 secondscheck to you know just test what happens when you know a fund's nvidia exposure
+5:165 minutes, 16 secondsis missing. So um the app is just going to like uh pause I guess you know um the
+5:255 minutes, 25 secondsdecision because it can't calculate the full impact. Um, so when things go wrong, it's, you know, catches them. So
+5:335 minutes, 33 secondsthey all pass. Okay. So it ran 11 tests and they're all okay. So thank you.
